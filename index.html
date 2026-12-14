@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>미니홈</title>
+  <link rel="stylesheet" href="assets/css/minihome.css">
+  <link rel="stylesheet" href="assets/css/skins.css">
+</head>
+<body data-skin="blue">
+  <div class="viewport" id="viewport">
+    <div class="stage" id="stage">
+
+      <!-- 바인더 -->
+      <div class="binder">
+        <div class="sheet">
+          <div class="topbar">
+            <div class="counter">
+              <span class="label">TODAY</span> <b id="today">0</b>
+              <span class="bar">|</span>
+              <span class="label">TOTAL</span> <span id="total">0</span>
+            </div>
+            <h1 class="hp-title" id="hp-title">미니홈</h1>
+            <a class="hp-url" id="hp-url" target="_blank" rel="noopener"></a>
+          </div>
+
+          <section class="page page-left">
+            <div class="mood">
+              <span class="label">TODAY IS..</span>
+              <select id="mood" aria-label="오늘의 기분"></select>
+            </div>
+            <div class="profile-pic"><img id="profile-dotmi" alt="프로필 도트미"></div>
+            <p class="intro" id="intro"></p>
+            <div class="history">
+              <span class="arrow">▸</span><span class="label">HISTORY</span>
+            </div>
+            <div class="owner">
+              <b id="owner-name"></b>
+              <span class="since" id="since"></span>
+            </div>
+            <div class="handle" id="handle"></div>
+          </section>
+
+          <div class="rings" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </div>
+
+          <!-- 탭: 넓은 화면에서는 오른쪽 세로 탭, 폰 세로 화면에서는 가로 탭 줄 -->
+          <nav class="tabs" id="tabs">
+            <button data-tab="home">홈</button>
+            <button data-tab="profile">프로필</button>
+            <button data-tab="diary">다이어리</button>
+            <button data-tab="jukebox">쥬크박스</button>
+            <button data-tab="photos">사진첩</button>
+            <button data-tab="guestbook">방명록</button>
+          </nav>
+
+          <section class="page page-right">
+            <!-- 칩튠이 있을 때만 보이는 BGM 한 줄 -->
+            <div class="bgm" id="bgm" hidden>
+              <span class="bgm-label">♪ BGM</span>
+              <span class="bgm-title" id="bgm-title"></span>
+              <button id="bgm-prev" aria-label="이전 곡">◀◀</button>
+              <button id="bgm-play" aria-label="재생">▶</button>
+              <button id="bgm-next" aria-label="다음 곡">▶▶</button>
+            </div>
+            <div class="content" id="content"></div>
+          </section>
+        </div>
+      </div>
+
+      <!-- 사진 크게 보기 -->
+      <div class="lightbox" id="lightbox" hidden>
+        <div class="lb-box">
+          <img id="lb-img" alt="">
+          <p class="lb-caption" id="lb-caption"></p>
+          <div class="lb-nav">
+            <button id="lb-prev">◀ 이전</button>
+            <a id="lb-link" target="_blank" rel="noopener">원글 보기</a>
+            <button id="lb-next">다음 ▶</button>
+            <button id="lb-close">닫기 ✕</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="assets/js/dotmi.js"></script>
+  <script src="assets/js/chiptune.js"></script>
+  <script src="assets/js/minihome.js"></script>
+</body>
+</html>

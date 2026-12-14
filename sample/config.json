@@ -1,0 +1,66 @@
+{
+  "_comment": "샘플 데이터입니다. 이미지 경로는 이 파일(sample/) 기준이 아니라 index.html 기준입니다.",
+  "owner": {
+    "name": "도트",
+    "handle": "@minihome.sample",
+    "location": "대구",
+    "intro": "일상과는 조금 떨어진\n기록 보관소 같은 곳.",
+    "since": "2019-03-02",
+    "link": "https://www.instagram.com/"
+  },
+  "home": {
+    "title": "도트의 미니홈",
+    "today": 12,
+    "todayNote": "최근 30일 게시물",
+    "total": 133,
+    "totalNote": "전체 게시물"
+  },
+  "skin": "blue",
+  "mood": {
+    "current": "맑음",
+    "options": ["맑음", "신남", "집중", "졸림", "그리움"]
+  },
+  "dotmi": {
+    "image": "sample/images/dotmi.png",
+    "magenta": true
+  },
+  "room": {
+    "image": "sample/images/room.webp",
+    "dotmi": { "x": 0.47, "y": 0.66, "height": 0.17 },
+    "speech": "놀러 왔네! 사진첩부터 봐봐."
+  },
+  "interests": ["시내버스", "캠핑", "별 보기", "혼자 여행", "종이접기"],
+  "photos": [
+    { "src": "sample/images/photos/p01.svg", "caption": "버스 맨 앞자리에서 본 시내", "date": "2026-08-26", "folder": "일상", "link": "https://www.instagram.com/" },
+    { "src": "sample/images/photos/p02.svg", "caption": "밤새 별 보다가 텐트에서 잠듦", "date": "2026-07-04", "folder": "여행", "link": "https://www.instagram.com/" },
+    { "src": "sample/images/photos/p03.svg", "caption": "동네 산책길, 오늘도 같은 길", "date": "2026-05-18", "folder": "일상", "link": "https://www.instagram.com/" },
+    { "src": "sample/images/photos/p04.svg", "caption": "올해 벚꽃은 조금 일찍", "date": "2026-03-29", "folder": "일상", "link": "https://www.instagram.com/" },
+    { "src": "sample/images/photos/p05.svg", "caption": "비 오는 날의 야경", "date": "2025-11-10", "folder": "여행", "link": "https://www.instagram.com/" },
+    { "src": "sample/images/photos/p06.svg", "caption": "창가 자리 카페", "date": "2025-09-02", "folder": "일상", "link": "https://www.instagram.com/" },
+    { "src": "sample/images/photos/p07.svg", "caption": "버스 타고 바다까지", "date": "2025-08-10", "folder": "여행", "link": "https://www.instagram.com/" },
+    { "src": "sample/images/photos/p08.svg", "caption": "여행에서 사 온 작은 성 모형", "date": "2025-06-21", "folder": "여행", "link": "https://www.instagram.com/" }
+  ],
+  "diary": [
+    { "date": "2026-12-12", "text": "오늘은 처음 타 보는 노선으로 종점까지 가 봤다. 창밖이 낯설어서 좋았다.", "link": "https://www.threads.net/" },
+    { "date": "2026-12-03", "text": "종이학 백 마리 접기 도전. 지금 스물세 마리.", "link": "https://www.threads.net/" },
+    { "date": "2026-11-21", "text": "망원경 렌즈 닦는 법을 드디어 제대로 배웠다.", "link": "https://www.threads.net/" },
+    { "date": "2026-11-02", "text": "첫눈 예보. 캠핑 장비 정리해야지.", "link": "https://www.threads.net/" },
+    { "date": "2026-10-15", "text": "혼자 떠나는 여행 계획 세우는 중. 기차로 갈까 버스로 갈까.", "link": "https://www.threads.net/" }
+  ],
+  "guestbook": [
+    { "author": "bus_lover", "text": "방에 버스 모형 너무 귀엽다 ㅋㅋㅋ", "date": "2026-12-13", "link": "https://www.instagram.com/" },
+    { "author": "starnight", "text": "다음 캠핑 때 나도 데려가 줘!", "date": "2026-12-08", "link": "https://www.instagram.com/" },
+    { "author": "paperfold", "text": "종이학 몇 마리 됐어?", "date": "2026-12-04", "link": "https://www.instagram.com/" },
+    { "author": "hello_dot", "text": "미니홈 오랜만이다~ 단짝 신청하고 갑니다", "date": "2026-11-29", "link": "https://www.instagram.com/" }
+  ],
+  "jukebox": {
+    "tasteList": [
+      { "title": "샘플 곡 제목", "artist": "샘플 가수", "source": "reel" },
+      { "title": "두 번째 곡", "artist": "아무개 밴드", "source": "caption" },
+      { "title": "비 오는 날 듣는 노래", "artist": "누군가", "source": "threads" }
+    ],
+    "chiptunes": [
+      {"title": "밤하늘 캠핑", "mood": "잔잔한 밤", "tempo": 84, "wave": "square", "notes": "E5/8 G5/8 C6/4 G5/8 E5/8 G5/4 A5/8 G5/8 E5/4 C5/2 F5/8 A5/8 C6/4 A5/8 F5/8 A5/4 G5/4. F5/8 E5/4 D5/4 E5/8 G5/8 C6/4 D6/8 C6/8 G5/4 A5/4 C6/8 B5/8 A5/4 E5/4 F5/8 G5/8 A5/8 F5/8 G5/4 B5/4 C6/2. R/4", "bass": "C3/4 G3/4 C3/4 G3/4 A2/4 E3/4 A2/4 E3/4 F2/4 C3/4 F2/4 C3/4 G2/4 D3/4 G2/4 D3/4 C3/4 G3/4 C3/4 G3/4 A2/4 E3/4 A2/4 E3/4 F2/4 C3/4 G2/4 D3/4 C3/2 G2/4 C3/4"}
+    ]
+  }
+}

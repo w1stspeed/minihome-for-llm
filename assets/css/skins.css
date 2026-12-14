@@ -1,0 +1,46 @@
+/* 스킨: config.json의 "skin" 값과 body[data-skin]이 연결된다.
+   새 스킨은 같은 변수 묶음을 하나 더 만들면 된다. */
+
+body[data-skin="blue"] {
+  --outside: #e6f3f8;      /* 바깥 배경 */
+  --outside-dot: #c9e5f0;  /* 바깥 배경 점무늬 */
+  --frame: #47acd3;        /* 바인더 테두리 */
+  --frame-deep: #2b86ab;
+  --sheet: #eef3f5;        /* 바인더 안쪽 회색 판 */
+  --tab: #3497bf;          /* 탭 */
+  --deep: #1c7aa3;         /* 제목, 강조 글자 */
+  --accent: #e05aa8;       /* 자기소개 글자 */
+}
+
+body[data-skin="pink"] {
+  --outside: #fcebf2;
+  --outside-dot: #f6d2e1;
+  --frame: #ef8fb5;
+  --frame-deep: #d26792;
+  --sheet: #f8eff3;
+  --tab: #e57aa4;
+  --deep: #c24f80;
+  --accent: #8a6cc9;
+}
+
+body[data-skin="green"] {
+  --outside: #eaf6ea;
+  --outside-dot: #cfe9cf;
+  --frame: #6bbf7f;
+  --frame-deep: #46995b;
+  --sheet: #eff5ef;
+  --tab: #57ad6c;
+  --deep: #34844a;
+  --accent: #e07a3a;
+}
+
+body[data-skin="orange"] {
+  --outside: #fdf1e3;
+  --outside-dot: #f8dcbc;
+  --frame: #f3a35b;
+  --frame-deep: #d17f36;
+  --sheet: #f8f2ec;
+  --tab: #ec9246;
+  --deep: #c2691f;
+  --accent: #3f8fc9;
+}

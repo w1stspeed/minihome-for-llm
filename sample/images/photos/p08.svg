@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 48 36" shape-rendering="crispEdges">
+<rect width="48" height="36" fill="#F2E3D3"/><rect y="24" width="48" height="12" fill="#BC9A7A" opacity=".55"/>
+<rect x="8" y="12" width="10" height="12" fill="#BC9A7A"/><rect x="22" y="8" width="8" height="16" fill="#BC9A7A" opacity=".8"/>
+<rect x="34" y="14" width="6" height="10" fill="#BC9A7A" opacity=".65"/><rect x="38" y="4" width="4" height="4" fill="#fff"/>
+<text x="24" y="32" font-size="4" text-anchor="middle" fill="#5a4a3a" font-family="sans-serif">여행 기념품 (샘플)</text></svg>

@@ -1,0 +1,52 @@
+{
+  "_comment": "이 파일을 config.json으로 복사해서 채우세요. 개인 데이터는 이 파일 한 곳에만 둡니다. 날짜는 YYYY-MM-DD, 이미지 경로는 index.html 기준입니다.",
+  "owner": {
+    "name": "표시 이름",
+    "handle": "@인스타그램아이디",
+    "location": "사는 곳 (선택)",
+    "intro": "자기소개 한두 줄. 줄바꿈은 \\n",
+    "since": "2020-01-01",
+    "link": "https://www.instagram.com/아이디/"
+  },
+  "home": {
+    "title": "○○의 미니홈",
+    "today": 0,
+    "todayNote": "today 숫자의 의미 (예: 최근 30일 게시물)",
+    "total": 0,
+    "totalNote": "total 숫자의 의미 (예: 전체 게시물)"
+  },
+  "skin": "blue | pink | green | orange",
+  "mood": {
+    "current": "맑음",
+    "options": ["맑음", "신남", "집중", "졸림", "그리움"]
+  },
+  "dotmi": {
+    "image": "images/dotmi.png",
+    "magenta": true
+  },
+  "room": {
+    "image": "images/room.webp",
+    "dotmi": { "x": 0.5, "y": 0.65, "height": 0.17 },
+    "speech": "방문자에게 하는 한마디"
+  },
+  "interests": ["관심사1", "관심사2"],
+  "photos": [
+    { "src": "images/photos/01.jpg", "caption": "캡션", "date": "2026-01-01", "folder": "일상", "link": "인스타그램 게시물 주소" }
+  ],
+  "diary": [
+    { "date": "2026-01-01", "text": "다이어리 글", "link": "스레드 글 주소 (선택)" }
+  ],
+  "guestbook": [
+    { "author": "댓글 쓴 사람 아이디", "text": "댓글 내용", "date": "2026-01-01", "link": "댓글이 달린 게시물 주소" }
+  ],
+  "jukebox": {
+    "tasteList": [
+      { "title": "곡 제목", "artist": "가수", "source": "reel | caption | threads" }
+    ],
+    "chiptunes": [
+      { "title": "곡 제목 (아래는 실제로 연주되는 4마디 예시)", "mood": "잔잔한 밤", "tempo": 84, "wave": "square",
+        "notes": "E5/8 G5/8 C6/4 G5/8 E5/8 G5/4 A5/8 G5/8 E5/4 C5/2 F5/8 A5/8 C6/4 A5/8 F5/8 A5/4 G5/4. F5/8 E5/4 D5/4",
+        "bass": "C3/4 G3/4 C3/4 G3/4 A2/4 E3/4 A2/4 E3/4 F2/4 C3/4 F2/4 C3/4 G2/4 D3/4 G2/4 D3/4" }
+    ]
+  }
+}
