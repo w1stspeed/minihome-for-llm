@@ -393,8 +393,9 @@ a { color: inherit; }
   cursor: pointer;
 }
 .folders button.on { background: var(--tab); color: #fff; border-color: var(--tab); }
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.thumb { cursor: pointer; }
+/* minmax(0, 1fr): 긴 캡션·큰 사진이 칸을 넓히지 못하게 칸 너비를 고정한다 */
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.thumb { cursor: pointer; min-width: 0; }
 .thumb img {
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -404,7 +405,18 @@ a { color: inherit; }
   background: #fff;
   display: block;
 }
-.thumb .cap { margin-top: 3px; font-size: 11px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.thumb .cap {
+  margin-top: 3px;
+  font-size: 11px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  /* 칸 너비 안에서 줄바꿈하고 2줄까지만 보인다. 전체 캡션은 크게 보기에서 */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
 .thumb .d { font-size: 10px; color: #999; }
 
 /* 방명록 */
@@ -595,7 +607,7 @@ body.mobile .home-top { flex-direction: column; gap: 6px; }
 body.mobile .counts { width: 100%; }
 body.mobile .diary { flex-direction: column; }
 body.mobile .calendar { width: 100%; }
-body.mobile .grid { grid-template-columns: repeat(2, 1fr); }
+body.mobile .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 body.mobile .lightbox { position: fixed; padding: 10px; }
 body.mobile .lb-box img { max-width: 100%; }
 
