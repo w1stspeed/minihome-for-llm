@@ -22,7 +22,8 @@
 완성된 방을 보여주면서 관심사 표도 같이 보여주고, "관심사가 틀렸거나 다른 분위기(계절, 여행지, 밤/낮 등)를 원하면 방만 새로 만들 수 있어요"라고 안내한다.
 방을 다시 만들 때는 images/room.webp만 교체하고, 새 방의 빈 바닥에 맞춰 room.dotmi 위치를 다시 정한다. 도트미 이미지는 그대로 둔다.
 방 교체는 횟수 제한 없이 주인이 원할 때마다 한다. "두 번만 묻는다" 규칙에 포함하지 않는다.
-도트미 옷 버전, 계절별 방 같은 다른 이미지로도 같은 방식으로 교체할 수 있음을 안내한다. 틀은 방 하나, 도트미 하나를 보여준다.
+주인이 원래 방도 남기고 싶어 하면 교체 대신 방을 추가한다. 방이 여러 개면 방 상자 안에서 ◀ ▶로 넘겨 볼 수 있다 (아래 "방 여러 개").
+도트미 옷 버전도 같은 방식으로 교체할 수 있음을 안내한다. 도트미는 하나이고, 모든 방에 같은 도트미가 선다.
 
 ### 2차 (발행 전)
 먼저 채워둔 값을 한 번에 보여주고 "바꿀 것 있나요?"로 확인받는다.
@@ -64,6 +65,15 @@
   경로 규칙: `images/room.webp`, `images/dotmi.png`, `images/photos/01.jpg` …
 - 방 위 도트미 위치(room.dotmi의 x, y, height): 방 이미지에서 비어 있는 바닥 지점을 골라
   x·y(0~1 비율, 발 위치)로 적고, height는 0.17 안팎으로 한다.
+- **방 여러 개:** room 대신 `rooms` 목록을 쓴다. 각 방에 name(짧은 이름), image, dotmi 위치, speech를 따로 적는다.
+  목록 첫 번째 방이 처음 보이는 방이다. 이미지는 `images/room.webp`, `images/room-2.webp`, `images/room-3.webp` …
+  ```json
+  "rooms": [
+    { "name": "내 방", "image": "images/room.webp", "dotmi": { "x": 0.47, "y": 0.66, "height": 0.17 }, "speech": "놀러 왔네!" },
+    { "name": "파티장", "image": "images/room-2.webp", "dotmi": { "x": 0.52, "y": 0.70, "height": 0.17 }, "speech": "오늘은 파티!" }
+  ]
+  ```
+  rooms가 있으면 room은 쓰이지 않는다. 방이 하나면 room만 쓴다.
 
 ### 4. 설정 파일 채우기
 - 결과물 배치: config.json과 images/ 폴더는 index.html과 같은 위치에 둔다. 틀 파일(index.html, assets/)은 저장소 그대로 함께 올린다.
@@ -115,6 +125,7 @@
 | 요청 | 고칠 곳 |
 |---|---|
 | 방 바꿔줘 / 다른 분위기 방 | `images/room.webp` 교체 + `room.dotmi`의 x, y 다시 정하기 |
+| 방 하나 더 / 방 여러 개 | `rooms` 목록에 방 추가 (이미지 `images/room-2.webp` …, 방마다 dotmi 위치·speech) |
 | 도트미 옷 바꿔줘 | `images/dotmi.png` 교체 (마젠타 배경) |
 | 프로필 사진 바꿔줘 | `owner.photo` |
 | 한마디·제목·소개 바꿔줘 | `room.speech`, `home.title`, `owner.intro` |

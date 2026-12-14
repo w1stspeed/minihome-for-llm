@@ -122,15 +122,25 @@
     strs(mood, ["current"], "mood");
     arr(mood, "options", "mood.options", text);
     strs(obj(c, "dotmi", "dotmi"), ["image"], "dotmi");
-    var room = obj(c, "room", "room");
-    strs(room, ["image", "speech"], "room");
-    var spot = obj(room, "dotmi", "room.dotmi");
-    ["x", "y", "height"].forEach(function (k) {
-      if (spot[k] == null) return;
-      var v = Number(spot[k]);
-      if (!(v >= 0 && v <= 1)) { warn("room.dotmi." + k + "는 0~1 사이 숫자여야 해요"); delete spot[k]; }
-      else spot[k] = v;
-    });
+    // 방 하나는 room, 여러 개는 rooms 목록 (방 상자 안에서 넘겨 본다)
+    function checkRoom(room, path) {
+      strs(room, ["name", "image", "speech"], path);
+      var spot = obj(room, "dotmi", path + ".dotmi");
+      ["x", "y", "height"].forEach(function (k) {
+        if (spot[k] == null) return;
+        var v = Number(spot[k]);
+        if (!(v >= 0 && v <= 1)) { warn(path + ".dotmi." + k + "는 0~1 사이 숫자여야 해요"); delete spot[k]; }
+        else spot[k] = v;
+      });
+    }
+    checkRoom(obj(c, "room", "room"), "room");
+    if (c.rooms != null) {
+      arr(c, "rooms", "rooms", function (it, p) {
+        if (!isObj(it)) return false;
+        checkRoom(it, p);
+        return !!it.image;
+      });
+    }
     arr(c, "interests", "interests", text);
     arr(c, "photos", "photos", function (it, p) { return item(["src", "caption", "date", "folder", "link"], true)(it, p) && !!it.src; });
     arr(c, "diary", "diary", item(["date", "text", "link"], true));
@@ -316,9 +326,19 @@
   var speechEl = null;
   function toggleSpeech() { if (speechEl) speechEl.hidden = !speechEl.hidden; }
 
+  // 방 목록: rooms가 있으면 그것, 없으면 room 하나
+  var roomIdx = 0;
+  function roomList() {
+    var rs = list(cfg.rooms);
+    return rs.length ? rs : [cfg.room || {}];
+  }
+
   function renderRoom() {
-    var room = cfg.room || {};
+    var rs = roomList();
+    if (roomIdx >= rs.length) roomIdx = 0;
+    var room = rs[roomIdx];
     var box = h("div", { class: "room" });
+    speechEl = null;
     var bg = safeUrl(room.image);
     if (bg) box.appendChild(h("img", { class: "room-bg", src: bg, alt: "내 방" }));
     else box.appendChild(h("p", { class: "empty", text: "방 이미지가 아직 없어요." }));
@@ -330,10 +350,29 @@
       if (imgEl.complete && imgEl.naturalWidth) place();
       else imgEl.addEventListener("load", place);
     }
+
+    // 방이 여러 개면 상자 안에서 ◀ ▶ (폰은 옆으로 밀어서도) 넘긴다
+    if (rs.length > 1) {
+      var go = function (step) {
+        roomIdx = (roomIdx + step + rs.length) % rs.length;
+        box.replaceWith(renderRoom());
+      };
+      box.appendChild(h("button", { class: "room-nav prev", "aria-label": "이전 방", text: "◀", onclick: function () { go(-1); } }));
+      box.appendChild(h("button", { class: "room-nav next", "aria-label": "다음 방", text: "▶", onclick: function () { go(1); } }));
+      box.appendChild(h("span", { class: "room-page", text: (roomIdx + 1) + " / " + rs.length + (room.name ? " · " + room.name : "") }));
+      var sx = null;
+      box.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+      box.addEventListener("touchend", function (e) {
+        if (sx == null) return;
+        var dx = e.changedTouches[0].clientX - sx;
+        sx = null;
+        if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+      });
+    }
     return box;
   }
 
-  // room.dotmi의 x, y, height는 방 이미지 기준 비율이다 (x·y: 발 위치, height: 이미지 높이 대비 키).
+  // room.dotmi의 x, y, height는 방 이미지 기준 비율이다 (rooms의 각 방도 같다) (x·y: 발 위치, height: 이미지 높이 대비 키).
   // 방 이미지는 상자를 꽉 채우도록 잘려 보이므로(cover) 잘린 만큼 보정한다.
   function placeDotmi(box, imgEl, room) {
     var W = box.clientWidth, H = box.clientHeight;
