@@ -149,15 +149,14 @@ a { color: inherit; }
 .profile-pic {
   height: 150px;
   border: 1px solid #ddd;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding-bottom: 8px;
+  padding: 4px;
   background: #fff;
 }
 .profile-pic img {
-  height: 128px;
-  image-rendering: pixelated;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .intro {
@@ -500,7 +499,7 @@ body.mobile .hp-title { flex-basis: 100%; order: 1; }
 body.mobile .hp-url { order: 3; margin-left: auto; }
 body.mobile .rings { display: none; }
 
-/* 프로필 카드: 도트미 왼쪽, 기분과 소개 오른쪽 */
+/* 프로필 카드: 사진 왼쪽, 기분과 소개 오른쪽 */
 body.mobile .page-left {
   display: grid;
   grid-template-columns: 96px 1fr;
@@ -513,8 +512,7 @@ body.mobile .page-left {
   align-items: start;
 }
 body.mobile .mood { grid-area: mood; margin-bottom: 4px; }
-body.mobile .profile-pic { grid-area: pic; height: 110px; padding-bottom: 4px; }
-body.mobile .profile-pic img { height: 96px; }
+body.mobile .profile-pic { grid-area: pic; height: 110px; padding: 3px; }
 body.mobile .intro { grid-area: intro; min-height: 0; margin: 4px 0; text-align: left; }
 body.mobile .history { display: none; }
 body.mobile .owner { grid-area: owner; }
@@ -551,3 +549,18 @@ body.mobile .calendar { width: 100%; }
 body.mobile .grid { grid-template-columns: repeat(2, 1fr); }
 body.mobile .lightbox { position: fixed; padding: 10px; }
 body.mobile .lb-box img { max-width: 100%; }
+
+/* ───── 나도 내 미니홈 만들기 (무대 아래) ───── */
+.make-own { text-align: center; padding: 14px 12px 24px; }
+.make-own button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--frame-deep);
+  border-radius: 22px;
+  background: #fff;
+  color: var(--deep);
+  font-weight: bold;
+  cursor: pointer;
+}
+.make-own button:hover { background: var(--sheet); }
+.make-own-help { margin: 10px auto 0; max-width: 420px; white-space: pre-line; line-height: 1.6; color: #555; user-select: all; }

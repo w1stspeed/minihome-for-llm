@@ -6,7 +6,8 @@
     "location": "사는 곳 (선택)",
     "intro": "자기소개 한두 줄. 줄바꿈은 \\n",
     "since": "2020-01-01",
-    "link": "https://www.instagram.com/아이디/"
+    "link": "https://www.instagram.com/아이디/",
+    "photo": "images/photos/01.jpg"
   },
   "home": {
     "title": "○○의 미니홈",

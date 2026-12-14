@@ -93,6 +93,10 @@
     var u = safeUrl(o.link);
     if (u) { $("hp-url").href = u; $("hp-url").textContent = u.replace(/^https?:\/\//, ""); }
 
+    // 프로필 사진: owner.photo, 없으면 사진첩 첫 장. 도트미는 방에만 둔다
+    var pic = safeUrl(o.photo) || safeUrl((list(cfg.photos)[0] || {}).src);
+    if (pic) { $("profile-photo").src = pic; $("profile-photo").hidden = false; }
+
     $("intro").textContent = o.intro || "";
     $("owner-name").textContent = o.name || "";
     $("since").textContent = o.since ? "(" + fmtDate(o.since) + ")" : "";
@@ -125,7 +129,6 @@
       console.warn(e);
       dotmiReady = null;
     }
-    if (dotmiReady) $("profile-dotmi").src = dotmiReady.url;
     return dotmiReady;
   }
 
@@ -577,6 +580,28 @@
   }
 
 
+  /* ───────── 나도 만들기 ───────── */
+
+  var MAKE_OWN_TEXT = "내 미니홈 만들어줘\nhttps://github.com/w1stspeed/minihome-for-llm";
+
+  function bindMakeOwn() {
+    var btn = $("make-own"), help = $("make-own-help");
+    btn.addEventListener("click", function () {
+      function done(ok) {
+        help.hidden = false;
+        help.textContent = ok
+          ? "복사했어요. 쓰고 있는 AI(Muse 등)에게 붙여넣어 보세요."
+          : "아래 두 줄을 복사해서 쓰고 있는 AI(Muse 등)에게 붙여넣어 보세요.\n\n" + MAKE_OWN_TEXT;
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(MAKE_OWN_TEXT).then(function () { done(true); }, function () { done(false); });
+      } else {
+        done(false);
+      }
+    });
+  }
+
+
   /* ───────── 시작 ───────── */
 
   async function start() {
@@ -594,6 +619,7 @@
     [].forEach.call($("tabs").children, function (b) {
       b.addEventListener("click", function () { show(b.dataset.tab); });
     });
+    bindMakeOwn();
     await prepareDotmi();
     show((location.hash || "#home").slice(1));
     // 주소의 #탭이름이 바뀌면 (뒤로 가기, 링크 공유) 그 탭을 보여준다

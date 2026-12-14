@@ -29,7 +29,7 @@
               <span class="label">TODAY IS..</span>
               <select id="mood" aria-label="오늘의 기분"></select>
             </div>
-            <div class="profile-pic"><img id="profile-dotmi" alt="프로필 도트미"></div>
+            <div class="profile-pic"><img id="profile-photo" alt="프로필 사진" hidden></div>
             <p class="intro" id="intro"></p>
             <div class="history">
               <span class="arrow">▸</span><span class="label">HISTORY</span>
@@ -84,6 +84,12 @@
       </div>
 
     </div>
+  </div>
+
+  <!-- 이 페이지를 본 사람이 자기 것도 만들 수 있게 -->
+  <div class="make-own">
+    <button id="make-own">나도 내 미니홈 만들기</button>
+    <p class="make-own-help" id="make-own-help" hidden></p>
   </div>
 
   <script src="assets/js/dotmi.js"></script>
