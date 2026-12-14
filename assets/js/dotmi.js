@@ -1,6 +1,8 @@
 /* dotmi.js — 도트미 이미지의 마젠타(#FF00FF) 배경을 투명으로 바꾸고,
    캐릭터가 있는 영역만 잘라 data URL로 돌려준다.
-   방 이미지에는 쓰지 않는다 (STYLE.md 2-3). */
+   방 이미지에는 쓰지 않는다 (STYLE.md 2-3).
+   ⚠ 틀 파일 (frame v1.0). 미니홈을 만들거나 고칠 때 이 파일은 수정하지 않는다.
+     바꾸고 싶은 것은 config.json과 images/에서 바꾼다 (AGENTS.md "완성 후 수정 요청"). */
 (function () {
   "use strict";
 

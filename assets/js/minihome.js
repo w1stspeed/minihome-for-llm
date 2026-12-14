@@ -1,4 +1,6 @@
 /* minihome.js — config.json을 읽어 미니홈을 그린다.
+   ⚠ 틀 파일 (frame v1.0). 미니홈을 만들거나 고칠 때 이 파일은 수정하지 않는다.
+     바꾸고 싶은 것은 config.json과 images/에서 바꾼다 (AGENTS.md "완성 후 수정 요청").
    빌드 과정 없음. 남이 쓴 글(댓글 등)이 들어오므로 글자는 전부 textContent로 넣는다. */
 (function () {
   "use strict";
@@ -59,20 +61,110 @@
     var q = new URLSearchParams(location.search).get("config");
     var tries = q ? [q] : ["config.json", "sample/config.json"];
     for (var i = 0; i < tries.length; i++) {
-      try {
-        var res = await fetch(tries[i], { cache: "no-store" });
-        if (res.ok) return await res.json();
-      } catch (e) { /* 다음 후보 */ }
+      var res = null;
+      try { res = await fetch(tries[i], { cache: "no-store" }); } catch (e) { /* 다음 후보 */ }
+      if (!res || !res.ok) continue;
+      // 파일은 있는데 글자 형식(JSON)이 깨졌으면 샘플로 넘어가지 않고 알려 준다
+      var text = await res.text();
+      try { return JSON.parse(text); }
+      catch (e) { throw new Error(tries[i] + "의 형식이 깨졌어요 (" + e.message + "). 쉼표·따옴표·괄호를 확인해 주세요."); }
     }
-    throw new Error("config.json을 찾지 못했어요.");
+    var nf = new Error("config.json을 찾지 못했어요.");
+    nf.notFound = true;
+    throw nf;
+  }
+
+  /* config 점검: 형식이 틀린 항목은 버리고 페이지는 계속 그린다.
+     버린 항목은 warnings에 모아 페이지 아래에 작게 알린다. */
+  var warnings = [];
+
+  function checkConfig(raw) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error("config.json은 { }로 감싼 설정 묶음이어야 해요.");
+    function warn(msg) { warnings.push(msg); }
+    function isObj(x) { return x && typeof x === "object" && !Array.isArray(x); }
+    function obj(parent, key, path) {
+      if (parent[key] == null) return (parent[key] = {});
+      if (!isObj(parent[key])) { warn(path + "는 { } 묶음이어야 해요"); parent[key] = {}; }
+      return parent[key];
+    }
+    function strs(o, keys, path) {
+      keys.forEach(function (k) {
+        if (o[k] == null || typeof o[k] === "string") return;
+        if (typeof o[k] === "number") { o[k] = String(o[k]); return; }
+        warn(path + "." + k + "는 글자여야 해요"); delete o[k];
+      });
+    }
+    function date(o, path) {
+      if (o.date != null && !/^\d{4}-\d{2}-\d{2}$/.test(o.date)) { warn(path + ".date는 2026-01-31 형식이어야 해요"); delete o.date; }
+    }
+    function arr(parent, key, path, each) {
+      if (parent[key] == null) return (parent[key] = []);
+      if (!Array.isArray(parent[key])) { warn(path + "는 [ ] 목록이어야 해요"); return (parent[key] = []); }
+      parent[key] = parent[key].filter(function (it, i) {
+        var ok = each(it, path + "[" + i + "]");
+        if (!ok) warn(path + "[" + i + "] 항목의 형식이 틀려서 뺐어요");
+        return ok;
+      });
+      return parent[key];
+    }
+    function text(it) { return typeof it === "string"; }
+    function item(keys, needDate) {
+      return function (it, p) {
+        if (!isObj(it)) return false;
+        strs(it, keys, p);
+        if (needDate) date(it, p);
+        return true;
+      };
+    }
+
+    var c = raw;
+    strs(obj(c, "owner", "owner"), ["name", "handle", "location", "intro", "since", "link", "photo"], "owner");
+    var home = obj(c, "home", "home");
+    strs(home, ["title", "todayNote", "totalNote"], "home");
+    ["today", "total"].forEach(function (k) {
+      if (home[k] != null && !isFinite(Number(home[k]))) { warn("home." + k + "는 숫자여야 해요"); delete home[k]; }
+    });
+    if (c.skin != null && ["blue", "pink", "green", "orange"].indexOf(c.skin) < 0) { warn("skin은 blue, pink, green, orange 중 하나여야 해요"); delete c.skin; }
+    var mood = obj(c, "mood", "mood");
+    strs(mood, ["current"], "mood");
+    arr(mood, "options", "mood.options", text);
+    strs(obj(c, "dotmi", "dotmi"), ["image"], "dotmi");
+    var room = obj(c, "room", "room");
+    strs(room, ["image", "speech"], "room");
+    var spot = obj(room, "dotmi", "room.dotmi");
+    ["x", "y", "height"].forEach(function (k) {
+      if (spot[k] == null) return;
+      var v = Number(spot[k]);
+      if (!(v >= 0 && v <= 1)) { warn("room.dotmi." + k + "는 0~1 사이 숫자여야 해요"); delete spot[k]; }
+      else spot[k] = v;
+    });
+    arr(c, "interests", "interests", text);
+    arr(c, "photos", "photos", function (it, p) { return item(["src", "caption", "date", "folder", "link"], true)(it, p) && !!it.src; });
+    arr(c, "diary", "diary", item(["date", "text", "link"], true));
+    arr(c, "guestbook", "guestbook", item(["author", "text", "date", "link"], true));
+    var j = obj(c, "jukebox", "jukebox");
+    arr(j, "tasteList", "jukebox.tasteList", item(["title", "artist", "source"]));
+    arr(j, "chiptunes", "jukebox.chiptunes", function (it, p) {
+      return item(["title", "mood", "wave", "notes", "bass"])(it, p) && !!it.notes;
+    });
+    return c;
+  }
+
+  function showWarnings() {
+    if (!warnings.length) return;
+    warnings.forEach(function (w) { console.warn("[config] " + w); });
+    var box = $("config-warn");
+    box.hidden = false;
+    box.appendChild(h("summary", { text: "⚠ 설정 확인 필요 (" + warnings.length + ")" }));
+    box.appendChild(h("ul", null, warnings.map(function (w) { return h("li", { text: w }); })));
   }
 
   function showLoadError(err) {
     var box = h("div", { class: "load-error" }, [
       h("b", { text: "미니홈을 불러오지 못했어요." }), h("br"),
       String(err.message || err), h("br"),
-      "index.html을 파일로 바로 열면 브라우저가 config.json 읽기를 막아요. ",
-      "웹에 올리거나 로컬 서버(예: python3 -m http.server)로 열어 주세요."
+      err.notFound ? "index.html을 파일로 바로 열면 브라우저가 config.json 읽기를 막아요. " +
+        "웹에 올리거나 로컬 서버(예: python3 -m http.server)로 열어 주세요." : null
     ]);
     document.body.innerHTML = "";
     document.body.appendChild(box);
@@ -146,7 +238,13 @@
     var c = $("content");
     var keep = (opts || {}).keepScroll ? c.scrollTop : 0;
     c.innerHTML = "";
-    views[tab](c, opts || {});
+    try {
+      views[tab](c, opts || {});
+    } catch (e) {
+      console.error(e);
+      c.innerHTML = "";
+      c.appendChild(h("p", { class: "empty", text: "이 탭을 그리지 못했어요. config.json의 이 탭 내용을 확인해 주세요." }));
+    }
     c.scrollTop = keep;
     if (location.hash !== "#" + tab) history.pushState(null, "", "#" + tab);
   }
@@ -608,12 +706,13 @@
     fit();
     window.addEventListener("resize", fit);
     try {
-      cfg = await loadConfig();
+      cfg = checkConfig(await loadConfig());
     } catch (e) {
       showLoadError(e);
       return;
     }
     renderFrame();
+    showWarnings();
     bindLightbox();
     bgm.init();
     [].forEach.call($("tabs").children, function (b) {
