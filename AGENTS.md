@@ -67,6 +67,7 @@
 
 ### 4. 설정 파일 채우기
 - 결과물 배치: config.json과 images/ 폴더는 index.html과 같은 위치에 둔다. 틀 파일(index.html, assets/)은 저장소 그대로 함께 올린다.
+  주인이 저장소를 포크해서 쓰는 경우에도 config.json과 images/만 추가·수정한다. 틀 파일을 바꾸면 Sync fork 때 부딪힌다.
 - owner: since = 첫 게시물 날짜, location = 프로필에 공개된 경우만, interests = 관심사 표의 관심사 5개, link = 인스타 프로필 주소.
 - 프로필 사진(owner.photo): 사진첩에서 대표 사진 하나를 골라 그 경로를 적는다. 주인이 바꿔 달라고 하면 이 값만 바꾼다.
   도트미는 방 안에만 둔다. 프로필 칸에 도트미를 넣지 않는다.
