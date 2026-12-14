@@ -43,13 +43,6 @@
   function byDateDesc(a, b) { return (b.date || "").localeCompare(a.date || ""); }
   function list(x) { return Array.isArray(x) ? x : []; }
 
-  // 방명록 작성자 아이디는 앞 세 글자만 보여준다
-  function mask(name) {
-    if (!name) return "익명";
-    if (name.indexOf("*") >= 0) return name;
-    return name.slice(0, 3) + "***";
-  }
-
   function link(url, label) {
     var u = safeUrl(url);
     return u ? h("a", { href: u, target: "_blank", rel: "noopener", text: label }) : null;
@@ -141,7 +134,12 @@
     arr(c, "interests", "interests", text);
     arr(c, "photos", "photos", function (it, p) { return item(["src", "caption", "date", "folder", "link"], true)(it, p) && !!it.src; });
     arr(c, "diary", "diary", item(["date", "text", "link"], true));
-    arr(c, "guestbook", "guestbook", item(["author", "text", "date", "link"], true));
+    // 방명록은 AI가 게시물을 보고 쓴 한 줄 감상이다. 남의 아이디는 넣지 않는다
+    arr(c, "guestbook", "guestbook", function (it, p) {
+      if (!item(["text", "date", "link"], true)(it, p)) return false;
+      if (it.author != null) { warn(p + ".author는 쓰지 않아요 (남의 아이디를 넣지 않아요)"); delete it.author; }
+      return !!it.text;
+    });
     var j = obj(c, "jukebox", "jukebox");
     arr(j, "tasteList", "jukebox.tasteList", item(["title", "artist", "source"]));
     arr(j, "chiptunes", "jukebox.chiptunes", function (it, p) {
@@ -299,13 +297,13 @@
       h("span", { text: "사진첩 구경하기", onclick: function () { show("photos"); } })
     ]));
 
-    c.appendChild(secTitle("친구 한마디", "WHAT FRIENDS SAY"));
+    c.appendChild(secTitle("한 줄 감상", "AI NOTES", "AI가 쓴 감상"));
     var say = gb.slice().sort(byDateDesc).slice(0, 3);
     c.appendChild(say.length
       ? h("ul", { class: "say" }, say.map(function (g) {
-          return h("li", null, [g.text || "", h("span", { class: "who", text: "(" + mask(g.author) + " " + fmtDate(g.date) + ")" })]);
+          return h("li", null, [g.text || "", h("span", { class: "who", text: "(" + fmtDate(g.date) + ")" })]);
         }))
-      : h("p", { class: "empty", text: "아직 한마디가 없어요." }));
+      : h("p", { class: "empty", text: "아직 감상이 없어요." }));
   };
 
   // 최근 30일 안의 글인지 (개수표의 "새 글")
@@ -498,22 +496,23 @@
     c.appendChild(grid);
   };
 
-  /* 방명록 */
+  /* 방명록: AI가 게시물을 보고 쓴 한 줄 감상 (실제 방문자 글이 아님을 밝힌다) */
   var FACE = "data:image/svg+xml," + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 11 11" shape-rendering="crispEdges">' +
-    '<rect x="3" y="1" width="5" height="1" fill="#3a2a20"/><rect x="2" y="2" width="7" height="6" fill="#ffe6d2"/>' +
-    '<rect x="2" y="2" width="7" height="2" fill="#5a4030"/><rect x="4" y="5" width="1" height="1" fill="#3a2a20"/>' +
-    '<rect x="6" y="5" width="1" height="1" fill="#3a2a20"/><rect x="3" y="8" width="5" height="2" fill="#9ccbe0"/></svg>');
+    '<rect x="5" y="0" width="1" height="2" fill="#555"/><rect x="2" y="2" width="7" height="6" fill="#cfd8de"/>' +
+    '<rect x="3" y="4" width="2" height="2" fill="#2a8fbd"/><rect x="6" y="4" width="2" height="2" fill="#2a8fbd"/>' +
+    '<rect x="4" y="7" width="3" height="1" fill="#555"/><rect x="3" y="8" width="5" height="2" fill="#9aa6ad"/></svg>');
 
   views.guestbook = function (c) {
     var gb = list(cfg.guestbook).slice().sort(byDateDesc);
     c.appendChild(secTitle("방명록", "GUESTBOOK", gb.length + "개"));
-    if (!gb.length) { c.appendChild(h("p", { class: "empty", text: "아직 방명록이 없어요." })); return; }
+    c.appendChild(h("p", { class: "note", text: "AI가 게시물을 보고 쓴 한 줄 감상이에요. 실제 방문자가 남긴 글이 아니에요." }));
+    if (!gb.length) { c.appendChild(h("p", { class: "empty", text: "아직 감상이 없어요." })); return; }
     gb.forEach(function (g, i) {
       c.appendChild(h("div", { class: "gb" }, [
         h("div", { class: "gb-head" }, [
           h("span", { class: "no", text: "No." + (gb.length - i) }),
-          h("span", { text: mask(g.author) }),
+          h("span", { class: "ai", text: "AI 감상" }),
           h("span", { class: "date", text: fmtDate(g.date) }),
           link(g.link, "원글 보기")
         ]),
@@ -523,7 +522,7 @@
         ])
       ]));
     });
-    c.appendChild(h("p", { class: "note", text: "인스타그램 댓글을 옮겨 온 추억 기록이에요. 새 글은 원글에 남겨 주세요." }));
+    c.appendChild(h("p", { class: "note", text: "하고 싶은 말은 인스타그램 원글에 댓글로 남겨 주세요." }));
   };
 
   /* 쥬크박스

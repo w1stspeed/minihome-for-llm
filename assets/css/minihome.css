@@ -5,15 +5,23 @@
    폰 세로 화면(body.mobile)에서는 맨 아래 규칙으로 한 줄 배치가 된다.
    색은 전부 skins.css의 변수에서 온다. */
 
+/* 제목·탭용 도트 글꼴: 갈무리 11 굵은체 (Lee Minseo, SIL OFL 1.1 — assets/fonts/Galmuri-OFL.txt) */
+@font-face {
+  font-family: "Galmuri11";
+  src: url("../fonts/Galmuri11-Bold.woff2") format("woff2");
+  font-weight: bold;
+  font-display: swap;
+}
+
 * { box-sizing: border-box; }
 
 html, body {
   margin: 0;
   background: var(--outside);
-  font-family: "Dotum", "돋움", "Gulim", "굴림", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  /* 본문은 읽기 쉬운 기본 글꼴 */
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Dotum", sans-serif;
   font-size: 12px;
   color: #444;
-  -webkit-font-smoothing: none;
 }
 
 button, select { font: inherit; color: inherit; }
@@ -68,7 +76,8 @@ a { color: inherit; }
 .hp-title {
   flex: 1;
   margin: 0;
-  font-size: 17px;
+  font-family: "Galmuri11", sans-serif;
+  font-size: 18px;
   font-weight: bold;
   color: var(--deep);
   letter-spacing: -.5px;
@@ -202,7 +211,8 @@ a { color: inherit; }
   margin: 2px 0 6px;
   padding-bottom: 3px;
   border-bottom: 1px solid #ddd;
-  font-size: 13px;
+  font-family: "Galmuri11", sans-serif;
+  font-size: 12px;
   font-weight: bold;
   color: var(--deep);
 }
@@ -212,6 +222,7 @@ a { color: inherit; }
   letter-spacing: 1px;
   color: #999;
 }
+.sec-title small, .sec-title .right { font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
 .sec-title .right { margin-left: auto; font-size: 11px; font-weight: normal; color: #888; }
 
 /* 홈: 업데이트 + 개수표 */
@@ -375,6 +386,7 @@ a { color: inherit; }
 }
 .gb-head .no { color: var(--deep); font-weight: bold; }
 .gb-head .date { color: #999; }
+.gb-head .ai { font-size: 10px; padding: 0 5px; border: 1px solid #9aa6ad; border-radius: 8px; color: #6b7780; }
 .gb-head a { margin-left: auto; }
 .gb-body { display: flex; gap: 10px; padding: 8px; }
 .gb-face {
@@ -432,6 +444,8 @@ a { color: inherit; }
   border-radius: 0 7px 7px 0;
   background: var(--tab);
   color: #fff;
+  font-family: "Galmuri11", sans-serif;
+  font-weight: bold;
   font-size: 12px;
   cursor: pointer;
   text-align: center;
