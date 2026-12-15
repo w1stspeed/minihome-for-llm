@@ -1,5 +1,5 @@
 /* minihome-for-llm — 레이아웃
-   ⚠ 틀 파일 (frame v1.0). 미니홈을 만들거나 고칠 때 이 파일은 수정하지 않는다.
+   ⚠ 틀 파일 (frame v1.1). 미니홈을 만들거나 고칠 때 이 파일은 수정하지 않는다.
      바꾸고 싶은 것은 config.json과 images/에서 바꾼다 (AGENTS.md "완성 후 수정 요청").
    840×600 고정 무대. 화면이 좁으면 minihome.js가 통째로 축소한다.
    폰 세로 화면(body.mobile)에서는 맨 아래 규칙으로 한 줄 배치가 된다.
@@ -599,6 +599,8 @@ body.mobile .tabs button {
 body.mobile .tabs button.on { border-color: #c8c8c8; }
 
 body.mobile .page-right { border-radius: 0 0 10px 10px; padding: 10px; }
+/* BGM 줄은 모든 탭에서 내용 맨 아래 */
+body.mobile .bgm { order: 1; margin: 10px 0 0; }
 body.mobile .content { overflow: visible; padding-right: 0; }
 body.mobile .room,
 body.mobile .room-bar { width: 100%; }

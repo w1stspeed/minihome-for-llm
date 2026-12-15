@@ -1,5 +1,5 @@
 /* minihome.js — config.json을 읽어 미니홈을 그린다.
-   ⚠ 틀 파일 (frame v1.0). 미니홈을 만들거나 고칠 때 이 파일은 수정하지 않는다.
+   ⚠ 틀 파일 (frame v1.1). 미니홈을 만들거나 고칠 때 이 파일은 수정하지 않는다.
      바꾸고 싶은 것은 config.json과 images/에서 바꾼다 (AGENTS.md "완성 후 수정 요청").
    빌드 과정 없음. 남이 쓴 글(댓글 등)이 들어오므로 글자는 전부 textContent로 넣는다. */
 (function () {
@@ -297,15 +297,21 @@
       h("tr", null, cnt("쥬크박스", jukebox().taste.concat(jukebox().tunes), "jukebox"))
     ]);
 
-    c.appendChild(secTitle("Updated news", "TODAY STORY"));
-    c.appendChild(h("div", { class: "home-top" }, [newsList, counts]));
-
-    c.appendChild(secTitle("내 방", "MY ROOM", (cfg.owner && cfg.owner.name) ? cfg.owner.name + "의 방" : null));
-    c.appendChild(renderRoom());
-    c.appendChild(h("div", { class: "room-bar" }, [
-      h("span", { text: "도트미에게 말 걸기", onclick: toggleSpeech }),
-      h("span", { text: "사진첩 구경하기", onclick: function () { show("photos"); } })
-    ]));
+    function newsSection() {
+      c.appendChild(secTitle("Updated news", "TODAY STORY"));
+      c.appendChild(h("div", { class: "home-top" }, [newsList, counts]));
+    }
+    function roomSection() {
+      c.appendChild(secTitle("내 방", "MY ROOM", (cfg.owner && cfg.owner.name) ? cfg.owner.name + "의 방" : null));
+      c.appendChild(renderRoom());
+      c.appendChild(h("div", { class: "room-bar" }, [
+        h("span", { text: "도트미에게 말 걸기", onclick: toggleSpeech }),
+        h("span", { text: "사진첩 구경하기", onclick: function () { show("photos"); } })
+      ]));
+    }
+    // 폰 세로 화면에서는 방이 첫 화면에 보이도록 탭 바로 아래에 둔다
+    if (document.body.classList.contains("mobile")) { roomSection(); newsSection(); }
+    else { newsSection(); roomSection(); }
 
     c.appendChild(secTitle("한 줄 감상", "AI NOTES", "AI가 쓴 감상"));
     var say = gb.slice().sort(byDateDesc).slice(0, 3);

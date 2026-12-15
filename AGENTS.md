@@ -177,6 +177,7 @@ TODAY/TOTAL 단어는 그대로 두되 방문자 수인 척하지 않는다.
 | 기분·스킨 바꿔줘 | `mood`, `skin` (blue, pink, green, orange) |
 | 사진·글·감상 넣고 빼줘 | `photos`, `diary`, `guestbook` |
 | 곡 바꿔줘 | `jukebox.tasteList`, `jukebox.chiptunes` |
+| 틀 새 버전으로 바꿔줘 | 저장소의 `index.html`과 `assets/`를 다시 복사 (config.json·images/는 그대로). 버전은 `<meta name="minihome-frame">` |
 
 - config.json과 images/로 할 수 없는 요청(글씨체, 배치, 새 칸 추가 등)은 틀을 고치지 말고
   "지금 틀에서는 바꿀 수 없어요"라고 답한다. 원하면 저장소 이슈로 요청할 수 있다고 안내한다.
