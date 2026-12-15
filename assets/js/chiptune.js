@@ -1,6 +1,6 @@
 /* chiptune.js — 오디오 파일 없이 코드로 칩튠을 연주한다 (WebAudio).
    곡은 config.json의 jukebox.chiptunes에 글자로 적는다. 형식은 AGENTS.md와 아래 설명 참고.
-   ⚠ 틀 파일 (frame v1.1). 미니홈을 만들거나 고칠 때 이 파일은 수정하지 않는다.
+   ⚠ 틀 파일 (frame v1.2). 미니홈을 만들거나 고칠 때 이 파일은 수정하지 않는다.
      바꾸고 싶은 것은 config.json과 images/에서 바꾼다 (AGENTS.md "완성 후 수정 요청").
 
    음표 표기: "음이름 옥타브 / 길이"를 띄어쓰기로 이어 쓴다.

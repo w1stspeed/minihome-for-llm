@@ -1,5 +1,5 @@
 /* 스킨: config.json의 "skin" 값과 body[data-skin]이 연결된다.
-   ⚠ 틀 파일 (frame v1.1). 미니홈을 만들거나 고칠 때 이 파일은 수정하지 않는다.
+   ⚠ 틀 파일 (frame v1.2). 미니홈을 만들거나 고칠 때 이 파일은 수정하지 않는다.
      바꾸고 싶은 것은 config.json과 images/에서 바꾼다 (AGENTS.md "완성 후 수정 요청"). */
 
 body[data-skin="blue"] {

@@ -1,5 +1,5 @@
 /* minihome.js — config.json을 읽어 미니홈을 그린다.
-   ⚠ 틀 파일 (frame v1.1). 미니홈을 만들거나 고칠 때 이 파일은 수정하지 않는다.
+   ⚠ 틀 파일 (frame v1.2). 미니홈을 만들거나 고칠 때 이 파일은 수정하지 않는다.
      바꾸고 싶은 것은 config.json과 images/에서 바꾼다 (AGENTS.md "완성 후 수정 요청").
    빌드 과정 없음. 남이 쓴 글(댓글 등)이 들어오므로 글자는 전부 textContent로 넣는다. */
 (function () {
@@ -111,6 +111,12 @@
     }
 
     var c = raw;
+    // 틀이 모르는 최상위 항목은 쓰이지 않으므로 알린다 (_로 시작하는 메모는 제외)
+    var KNOWN = ["owner", "home", "skin", "mood", "dotmi", "room", "rooms", "interests", "photos", "diary", "guestbook", "jukebox"];
+    Object.keys(c).forEach(function (k) {
+      if (k.charAt(0) === "_" || KNOWN.indexOf(k) >= 0) return;
+      warn(k + "는 틀이 모르는 항목이라 쓰이지 않아요" + (/^room/i.test(k) ? ". 방을 여러 개 넣으려면 rooms 목록을 써요" : ""));
+    });
     strs(obj(c, "owner", "owner"), ["name", "handle", "location", "intro", "since", "link", "photo"], "owner");
     var home = obj(c, "home", "home");
     strs(home, ["title", "todayNote", "totalNote"], "home");
@@ -140,6 +146,12 @@
         checkRoom(it, p);
         return !!it.image;
       });
+      // room과 rooms가 같이 있으면 room의 방을 버리지 않고 rooms 맨 앞에 넣는다
+      var rs = c.rooms;
+      if (rs.length && c.room.image && !rs.some(function (r) { return r.image === c.room.image; })) {
+        rs.unshift(c.room);
+        warn("room과 rooms가 같이 있어서 room의 방을 rooms 맨 앞에 넣었어요. room을 rooms 첫 항목으로 옮기고 room은 지워 주세요");
+      }
     }
     arr(c, "interests", "interests", text);
     arr(c, "photos", "photos", function (it, p) { return item(["src", "caption", "date", "folder", "link"], true)(it, p) && !!it.src; });

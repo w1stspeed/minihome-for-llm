@@ -63,6 +63,7 @@ TODAY/TOTAL 단어는 그대로 두되 방문자 수인 척하지 않는다.
 
 안내 뒤 주인의 수정 요청은 횟수 제한 없이 바로 고친다 (아래 "완성 후 수정 요청"). 방·도트미 교체도 같다.
 방을 다시 만들 때는 images/room.webp만 교체하고, 새 방의 빈 바닥에 맞춰 room.dotmi 위치를 다시 정한다. 도트미 이미지는 그대로 둔다.
+방이 여러 개면 rooms 안에서 바꿀 방의 image 파일을 교체하고 그 방의 dotmi 위치를 다시 정한다.
 주인이 원래 방도 남기고 싶어 하면 교체 대신 방을 추가한다. 방이 여러 개면 방 상자 안에서 ◀ ▶로 넘겨 볼 수 있다 (아래 "방 여러 개").
 도트미는 하나이고, 모든 방에 같은 도트미가 선다.
 
@@ -106,6 +107,12 @@ TODAY/TOTAL 단어는 그대로 두되 방문자 수인 척하지 않는다.
   ]
   ```
   rooms가 있으면 room은 쓰이지 않는다. 방이 하나면 room만 쓴다.
+  **방을 하나 더 만들 때 (room → rooms 바꾸기):**
+  1. 지금 room의 내용(image, dotmi, speech)을 rooms의 첫 번째 방으로 옮기고 name을 붙인다 (예: "내 방").
+  2. 새 방을 rooms의 두 번째 방으로 넣는다. 이미지는 `images/room-2.webp`.
+  3. config.json에서 room 항목을 지운다. room과 rooms를 같이 두지 않는다.
+  4. `room2`, `room_2`, `rooms2`처럼 다른 이름을 지어내지 않는다. 틀은 rooms만 읽는다.
+  5. 페이지를 열어 방 상자에 ◀ ▶와 "1 / 2"가 보이는지 확인한다.
 
 ### 4. 설정 파일 채우기
 - 결과물 배치: config.json과 images/ 폴더는 index.html과 같은 위치에 둔다. 틀 파일(index.html, assets/)은 저장소 그대로 함께 올린다.
@@ -169,8 +176,8 @@ TODAY/TOTAL 단어는 그대로 두되 방문자 수인 척하지 않는다.
 
 | 요청 | 고칠 곳 |
 |---|---|
-| 방 바꿔줘 / 다른 분위기 방 | `images/room.webp` 교체 + `room.dotmi`의 x, y 다시 정하기 |
-| 방 하나 더 / 방 여러 개 | `rooms` 목록에 방 추가 (이미지 `images/room-2.webp` …, 방마다 dotmi 위치·speech) |
+| 방 바꿔줘 / 다른 분위기 방 | `images/room.webp` 교체 + `room.dotmi`의 x, y 다시 정하기 (방이 여러 개면 `rooms`에서 그 방의 image·dotmi) |
+| 방 하나 더 / 방 여러 개 | 처음이면 `room`을 `rooms` 첫 방으로 옮기고 `room`은 지운 뒤 새 방 추가 (위 "방을 하나 더 만들 때"). 이미지 `images/room-2.webp` …, 방마다 dotmi 위치·speech |
 | 도트미 옷 바꿔줘 | `images/dotmi.png` 교체 (마젠타 배경) |
 | 프로필 사진 바꿔줘 | `owner.photo` |
 | 한마디·제목·소개 바꿔줘 | 한마디: `room.speech` (방이 여러 개면 `rooms` 첫 번째 방의 `speech`), `home.title`, `owner.intro` |
