@@ -1,5 +1,5 @@
 /* minihome.js — config.json을 읽어 미니홈을 그린다.
-   ⚠ 틀 파일 (frame v1.2). 미니홈을 만들거나 고칠 때 이 파일은 수정하지 않는다.
+   ⚠ 틀 파일 (frame v1.3). 미니홈을 만들거나 고칠 때 이 파일은 수정하지 않는다.
      바꾸고 싶은 것은 config.json과 images/에서 바꾼다 (AGENTS.md "완성 후 수정 요청").
    빌드 과정 없음. 남이 쓴 글(댓글 등)이 들어오므로 글자는 전부 textContent로 넣는다. */
 (function () {
@@ -50,9 +50,9 @@
 
   /* ───────── 불러오기 ───────── */
 
-  async function loadConfig() {
+  async function loadConfig(first) {
     var q = new URLSearchParams(location.search).get("config");
-    var tries = q ? [q] : ["config.json", "sample/config.json"];
+    var tries = q ? [q] : first ? [first] : ["config.json", "sample/config.json"];
     for (var i = 0; i < tries.length; i++) {
       var res = null;
       try { res = await fetch(tries[i], { cache: "no-store" }); } catch (e) { /* 다음 후보 */ }
@@ -168,6 +168,44 @@
       return item(["title", "mood", "wave", "notes", "bass"])(it, p) && !!it.notes;
     });
     return c;
+  }
+
+  /* 미니홈 여러 개: homes.json에 적힌 미니홈들을 칩으로 오간다.
+     파일이 없거나 미니홈이 하나면 아무것도 하지 않는다.
+     config는 같은 폴더의 .json 파일만 허용한다 (다른 사이트, 상위 폴더 차단) */
+  async function loadHomes() {
+    var res = null;
+    try { res = await fetch("homes.json", { cache: "no-store" }); } catch (e) { return []; }
+    if (!res || !res.ok) return [];
+    var raw;
+    try { raw = JSON.parse(await res.text()); }
+    catch (e) { warnings.push("homes.json의 형식이 깨졌어요 (" + e.message + ")"); return []; }
+    if (!raw || !Array.isArray(raw.homes)) { warnings.push("homes.json은 { \"homes\": [ ] } 형식이어야 해요"); return []; }
+    return raw.homes.filter(function (it, i) {
+      var ok = it && typeof it === "object" && typeof it.name === "string" && it.name.trim() &&
+        typeof it.config === "string" && /^[A-Za-z0-9][A-Za-z0-9._-]*\.json$/.test(it.config);
+      if (!ok) warnings.push("homes[" + i + "] 항목의 형식이 틀려서 뺐어요 (name과, 같은 폴더의 .json 파일 이름 config가 필요해요)");
+      return ok;
+    });
+  }
+
+  function renderHomes(homes) {
+    if (homes.length < 2) return;
+    var q = new URLSearchParams(location.search).get("config");
+    var here = q || homes[0].config;
+    var nav = $("homes");
+    homes.forEach(function (it, i) {
+      var on = it.config === here;
+      var a = h("a", {
+        class: "home-chip" + (on ? " on" : ""),
+        // 첫 미니홈은 기본 주소, 나머지는 ?config= 주소로 연다
+        href: i === 0 ? location.pathname : "?config=" + encodeURIComponent(it.config),
+        text: it.name
+      });
+      if (on) a.setAttribute("aria-current", "page");
+      nav.appendChild(a);
+    });
+    nav.hidden = false;
   }
 
   function showWarnings() {
@@ -761,13 +799,16 @@
   async function start() {
     fit();
     window.addEventListener("resize", fit);
+    var homes = await loadHomes();
     try {
-      cfg = checkConfig(await loadConfig());
+      // homes.json이 있으면 목록 첫 미니홈이 기본 주소에서 열린다
+      cfg = checkConfig(await loadConfig(homes.length ? homes[0].config : null));
     } catch (e) {
       showLoadError(e);
       return;
     }
     renderFrame();
+    renderHomes(homes);
     showWarnings();
     bindLightbox();
     bgm.init();

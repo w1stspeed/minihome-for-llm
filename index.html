@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <!--
-  ⚠ 틀 파일 (frame v1.2). 미니홈을 만들거나 고칠 때 이 파일은 수정하지 않는다.
+  ⚠ 틀 파일 (frame v1.3). 미니홈을 만들거나 고칠 때 이 파일은 수정하지 않는다.
     바꾸고 싶은 것은 config.json과 images/에서 바꾼다 (AGENTS.md "완성 후 수정 요청").
     틀이 깨졌으면 저장소의 index.html과 assets/를 다시 복사한다. 내 콘텐츠는 그대로 남는다.
 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="minihome-frame" content="1.2">
+  <meta name="minihome-frame" content="1.3">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>미니홈</title>
   <link rel="stylesheet" href="assets/css/minihome.css">
@@ -94,6 +94,7 @@
 
   <!-- 이 페이지를 본 사람이 자기 것도 만들 수 있게 -->
   <div class="make-own">
+    <nav class="homes" id="homes" aria-label="다른 미니홈" hidden></nav>
     <button id="make-own">나도 내 미니홈 만들기</button>
     <p class="make-own-help" id="make-own-help" hidden></p>
     <details class="config-warn" id="config-warn" hidden></details>

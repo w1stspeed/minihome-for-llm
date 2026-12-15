@@ -170,7 +170,7 @@ TODAY/TOTAL 단어는 그대로 두되 방문자 수인 척하지 않는다.
 | 구역 | 파일 | 수정 |
 |---|---|---|
 | **잠금 (틀)** | `index.html`, `assets/` 전체 | 하지 않는다. 저장소 파일을 그대로 쓴다. 비슷하게 새로 짜지 않는다 |
-| **자유 (주인 것)** | `config.json`, `images/` | 주인이 원하는 대로 바꾼다 |
+| **자유 (주인 것)** | `config.json`, `config-*.json`, `homes.json`, `images/` | 주인이 원하는 대로 바꾼다 |
 
 자주 오는 요청과 고칠 곳:
 
@@ -184,6 +184,8 @@ TODAY/TOTAL 단어는 그대로 두되 방문자 수인 척하지 않는다.
 | 기분·스킨 바꿔줘 | `mood`, `skin` (blue, pink, green, orange) |
 | 사진·글·감상 넣고 빼줘 | `photos`, `diary`, `guestbook` |
 | 곡 바꿔줘 | `jukebox.tasteList`, `jukebox.chiptunes` |
+| 미니홈 하나 더 (캠핑 컨셉 등) | 아래 "미니홈 여러 개" 순서대로: `config-이름.json` + `images/이름/` + `homes.json`에 추가 |
+| 미니홈 지워줘 | `homes.json`에서 그 줄을 지우고, 그 config 파일과 `images/이름/` 폴더도 지운다. 첫 번째(`config.json`)는 지우지 않는다 |
 | 틀 새 버전으로 바꿔줘 | 저장소의 `index.html`과 `assets/`를 다시 복사 (config.json·images/는 그대로). 버전은 `<meta name="minihome-frame">` |
 
 - config.json과 images/로 할 수 없는 요청(글씨체, 배치, 새 칸 추가 등)은 틀을 고치지 말고
@@ -192,6 +194,29 @@ TODAY/TOTAL 단어는 그대로 두되 방문자 수인 척하지 않는다.
   뜨면 적힌 항목의 형식을 고친다. 형식이 틀린 항목은 틀이 빼고 그린다.
 - 틀이 깨졌으면 저장소의 `index.html`과 `assets/`를 다시 복사한다. 주인 콘텐츠는 config.json과 images/에 있으므로 그대로 남는다.
   틀 버전은 index.html의 `<meta name="minihome-frame">`에 적혀 있다. 새 버전도 같은 방법으로 교체한다.
+
+## 미니홈 여러 개
+
+주인이 "캠핑 컨셉으로 미니홈 하나 더 만들어줘"처럼 말하면, 지금 미니홈은 그대로 두고 같은 곳에 미니홈을 하나 더 만든다.
+페이지 아래 "나도 내 미니홈 만들기" 버튼 위에 미니홈 칩이 생겨서 오갈 수 있다. 미니홈마다 도트미·방·스킨·쥬크박스를 따로 가진다.
+
+1. 새 설정 파일을 `config-이름.json`으로 만든다 (예: `config-camping.json`). 이름은 영문 소문자·숫자·`-`만 쓴다.
+2. 그 미니홈의 이미지는 `images/이름/`에 넣는다 (예: `images/camping/room.webp`, `images/camping/dotmi.png`, `images/camping/photos/01.jpg`).
+   설정 파일 안의 경로도 `images/camping/…`으로 적는다.
+3. `homes.json`에 추가한다. 처음이면 `homes.json`을 새로 만들고, 기존 `config.json`을 목록 첫 번째로 적는다.
+   ```json
+   { "homes": [
+     { "name": "시간여행", "config": "config.json" },
+     { "name": "캠핑", "config": "config-camping.json" }
+   ] }
+   ```
+   - name은 칩에 보이는 짧은 이름이다.
+   - config는 같은 폴더의 .json 파일 이름만 쓴다. 폴더 경로나 다른 사이트 주소는 틀이 막는다.
+   - 목록 첫 번째 미니홈이 기본 주소에서 열린다. 나머지는 `?config=config-camping.json` 주소로 열리고, 이 주소를 그대로 공유해도 된다.
+4. 새 미니홈은 컨셉이 정해져 있으므로 시작 질문을 하지 않는다. 그 컨셉에 맞는 게시물만 골라 바로 만들고, 완성 안내(인터뷰 2차)만 한다.
+   ①의 기준 자리에는 컨셉 이름을 적는다 (예: 기준: 캠핑). 관심사·방·도트미 옷·한 줄 감상도 그 컨셉에 맞춘다.
+   사진 개인정보·개수 상한 등 나머지 규칙은 첫 미니홈과 같다.
+5. 페이지를 열어 버튼 위에 칩이 보이는지, 칩을 눌러 오갈 수 있는지, "⚠ 설정 확인 필요"가 뜨지 않는지 확인한다.
 
 ## 금지 사항
 

@@ -1,5 +1,5 @@
 /* minihome-for-llm — 레이아웃
-   ⚠ 틀 파일 (frame v1.2). 미니홈을 만들거나 고칠 때 이 파일은 수정하지 않는다.
+   ⚠ 틀 파일 (frame v1.3). 미니홈을 만들거나 고칠 때 이 파일은 수정하지 않는다.
      바꾸고 싶은 것은 config.json과 images/에서 바꾼다 (AGENTS.md "완성 후 수정 요청").
    840×600 고정 무대. 화면이 좁으면 minihome.js가 통째로 축소한다.
    폰 세로 화면(body.mobile)에서는 맨 아래 규칙으로 한 줄 배치가 된다.
@@ -615,6 +615,17 @@ body.mobile .lb-box img { max-width: 100%; }
 
 /* ───── 나도 내 미니홈 만들기 (무대 아래) ───── */
 .make-own { text-align: center; padding: 14px 12px 24px; }
+/* 미니홈이 여러 개면 (homes.json) 버튼 위에 칩으로 오간다 */
+.homes { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 auto 12px; max-width: 560px; }
+.home-chip {
+  display: inline-flex; align-items: center;
+  min-height: 32px; padding: 0 14px;
+  border: 1px solid var(--frame-deep); border-radius: 16px;
+  background: #fff; color: var(--deep);
+  font-size: 12px; text-decoration: none;
+}
+.home-chip:hover { background: var(--sheet); }
+.home-chip.on { background: var(--frame-deep); color: #fff; font-weight: bold; }
 .make-own button {
   min-height: 44px;
   padding: 0 18px;

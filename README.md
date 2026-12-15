@@ -37,6 +37,7 @@ GitHub 계정이 있으면 포크해서 내 미니홈을 내 저장소에 둘 �
 | [STYLE.md](STYLE.md) | 도트 이미지 규칙 |
 | [config.example.json](config.example.json) | 내 데이터를 넣는 설정 파일 양식 |
 | `index.html`, `assets/` | 미니홈 틀 (빌드 과정 없음) |
+| `homes.json` | 미니홈을 여러 개 만들었을 때의 목록 (없어도 돼요) |
 | `sample/` | 데모 데이터 |
 | `docs/` | 만든 과정의 기획 기록 (지침 아님) |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | 제보·제안·PR 보내는 법 |
